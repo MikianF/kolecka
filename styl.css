@@ -1,0 +1,496 @@
+/* ============================================================
+   Aleksandra Antoszczyk-Kolecka - neurologopeda, Konin
+   Wspolny arkusz stylow dla wszystkich podstron.
+   ============================================================ */
+
+/* Paleta: szalwia (spokoj, zdrowie), morela (cieplo, dzieci), krem.
+   Logo jeszcze nie ma - kiedy przyjdzie, wystarczy podmienic te zmienne.
+   Kolory "-ciemny" sa do tekstu i przyciskow (kontrast min. 4.5:1),
+   jasne odcienie wylacznie do tla i dekoracji. */
+:root{
+  --tlo:#FBF7F1;
+  --tlo-karta:#FFFFFF;
+  --tlo-akcent:#EDF3EE;      /* jasna szalwia - sekcje wyrozniane */
+  --tlo-morela:#FCEBE1;      /* jasna morela */
+  --tekst:#22302A;
+  --tekst-jasny:#56645D;
+  --szalwia:#7FA88F;         /* dekoracje */
+  --szalwia-ciemna:#3B6650;  /* linki, przyciski */
+  --szalwia-glebia:#2A4D3B;
+  --morela:#EE9E78;          /* dekoracje */
+  --morela-ciemna:#A2482A;   /* nadtytuly, akcenty w tekscie */
+  --ramka:#E5DDD0;
+  --cien:0 2px 14px rgba(60,48,32,.07);
+  --cien-mocny:0 14px 36px rgba(60,48,32,.13);
+  --zaokr:18px;
+  --szer:1100px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;scroll-padding-top:110px;}
+
+body{
+  background:var(--tlo);
+  color:var(--tekst);
+  font-family:'Nunito','Segoe UI',system-ui,sans-serif;
+  font-size:18px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img,svg{display:block;max-width:100%;}
+
+.wrap{max-width:var(--szer);margin:0 auto;padding:0 24px;}
+.waski{max-width:780px;}
+.srodek{text-align:center;}
+
+/* ---------- typografia ---------- */
+h1,h2,h3{
+  font-family:'Fraunces',Georgia,serif;
+  font-weight:600;line-height:1.18;letter-spacing:-.01em;
+  font-variation-settings:"SOFT" 100;
+}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-bottom:20px;}
+h2{font-size:clamp(1.6rem,3.6vw,2.35rem);margin-bottom:18px;}
+h3{font-size:1.28rem;margin-bottom:10px;}
+p{margin-bottom:16px;}
+p:last-child{margin-bottom:0;}
+a{color:var(--szalwia-ciemna);text-underline-offset:3px;}
+strong{font-weight:700;}
+/* dlugie polskie slowa (oligofrenopedagogika) nie moga rozpychac kart */
+h1,h2,h3,p,li{overflow-wrap:break-word;hyphens:auto;}
+
+.nadtytul{
+  font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--morela-ciemna);font-weight:800;margin-bottom:12px;
+}
+.lead{font-size:1.17rem;color:var(--tekst-jasny);}
+.podkresl{
+  background:linear-gradient(transparent 62%, var(--tlo-morela) 62%);
+  padding:0 .08em;
+}
+
+/* ---------- przyciski ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--szalwia-ciemna);color:#fff;
+  padding:14px 26px;border-radius:999px;border:2px solid var(--szalwia-ciemna);
+  font-weight:700;font-size:1rem;text-decoration:none;line-height:1.2;
+  box-shadow:0 6px 16px rgba(59,102,80,.22);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s;
+}
+.btn:hover{background:var(--szalwia-glebia);border-color:var(--szalwia-glebia);
+  transform:translateY(-2px);box-shadow:0 10px 22px rgba(59,102,80,.28);}
+.btn:active{transform:translateY(0);}
+.btn svg{width:20px;height:20px;flex-shrink:0;}
+.btn-obrys{background:transparent;color:var(--szalwia-ciemna);box-shadow:none;}
+.btn-obrys:hover{background:var(--szalwia-ciemna);color:#fff;}
+.btn-morela{background:var(--morela-ciemna);border-color:var(--morela-ciemna);
+  box-shadow:0 6px 16px rgba(162,72,42,.22);}
+.btn-morela:hover{background:#86391F;border-color:#86391F;}
+.przyciski{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;}
+
+a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{
+  outline:3px solid var(--morela);outline-offset:3px;
+}
+
+/* ---------- naglowek ---------- */
+.gora{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,247,241,.88);
+  backdrop-filter:saturate(1.4) blur(10px);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s, box-shadow .25s;
+}
+.gora.przewiniete{border-bottom-color:var(--ramka);box-shadow:0 4px 18px rgba(60,48,32,.06);}
+.gora .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;padding-top:14px;padding-bottom:14px;
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tekst);}
+.logo-znak{width:46px;height:46px;flex-shrink:0;}
+.logo-tekst{display:flex;flex-direction:column;line-height:1.15;}
+.logo-imie{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.12rem;
+  font-variation-settings:"SOFT" 100;}
+.logo-zawod{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tekst-jasny);font-weight:700;margin-top:3px;}
+
+.gora nav{display:flex;gap:4px;align-items:center;}
+.gora nav a{
+  color:var(--tekst);text-decoration:none;font-weight:700;font-size:.95rem;
+  padding:8px 14px;border-radius:999px;white-space:nowrap;
+  transition:background .18s,color .18s;
+}
+.gora nav a:hover{background:var(--tlo-akcent);}
+.gora nav a.tu{background:var(--szalwia-ciemna);color:#fff;}
+
+/* ---------- sekcje ---------- */
+section{padding:96px 0;position:relative;}
+section.akcent{background:var(--tlo-akcent);}
+section.morela{background:var(--tlo-morela);}
+.naglowek-sekcji{max-width:680px;margin:0 auto 52px;text-align:center;}
+
+/* lagodna fala na gornej krawedzi sekcji - rysowana maska, kolor z palety */
+.fala::before{
+  content:"";position:absolute;left:0;right:0;top:-38px;height:40px;
+  background:inherit;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C160 6 320 0 480 8s320 28 480 26 320-20 480-30v34z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C160 6 320 0 480 8s320 28 480 26 320-20 480-30v34z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+
+/* ---------- hero ---------- */
+.hero{padding:70px 0 110px;overflow:hidden;}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+.hero .lead{max-width:560px;}
+.hero-ilustracja{position:relative;}
+.hero-ilustracja svg{width:100%;height:auto;overflow:visible;}
+
+/* ruch w ilustracji - wolny i maly, zeby nie meczyl oka */
+.unos{animation:unos 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+.unos.d2{animation-duration:8.5s;animation-delay:-2s;}
+.unos.d3{animation-duration:9.5s;animation-delay:-4s;}
+@keyframes unos{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.fala-dzwieku path{animation:fala 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:left center;}
+.fala-dzwieku path:nth-child(2){animation-delay:.35s;}
+.fala-dzwieku path:nth-child(3){animation-delay:.7s;}
+@keyframes fala{0%,100%{opacity:.25;transform:scale(.92);}50%{opacity:1;transform:scale(1);}}
+.kropki circle{animation:kropka 1.6s ease-in-out infinite;}
+.kropki circle:nth-child(2){animation-delay:.2s;}
+.kropki circle:nth-child(3){animation-delay:.4s;}
+@keyframes kropka{0%,60%,100%{opacity:.35;}30%{opacity:1;}}
+
+.odznaki{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+.odznaka{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--tlo-karta);border:1px solid var(--ramka);border-radius:999px;
+  padding:7px 14px;font-size:.88rem;font-weight:700;color:var(--tekst-jasny);
+}
+.odznaka svg{width:18px;height:18px;color:var(--szalwia-ciemna);}
+
+/* ---------- karty: trzy wejscia (niemowleta / dzieci / dorosli) ---------- */
+.drzwi{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.drzwi-karta{
+  background:var(--tlo-karta);border-radius:var(--zaokr);padding:34px 30px 30px;
+  box-shadow:var(--cien);display:flex;flex-direction:column;
+  text-decoration:none;color:var(--tekst);position:relative;overflow:hidden;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.drzwi-karta::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;
+  border-radius:50%;background:var(--kolor-plamy,var(--tlo-akcent));
+  transition:transform .4s ease;
+}
+.drzwi-karta:hover{transform:translateY(-6px);box-shadow:var(--cien-mocny);}
+.drzwi-karta:hover::after{transform:scale(1.25);}
+.drzwi-karta > *{position:relative;z-index:1;}
+.drzwi-ikona{width:64px;height:64px;margin-bottom:18px;}
+.drzwi-karta ul{list-style:none;margin:6px 0 22px;}
+.drzwi-karta li{padding-left:22px;position:relative;margin-bottom:6px;color:var(--tekst-jasny);}
+.drzwi-karta li::before{
+  content:"";position:absolute;left:2px;top:.68em;width:8px;height:8px;border-radius:50%;
+  background:var(--szalwia);
+}
+.drzwi-dalej{margin-top:auto;font-weight:800;color:var(--szalwia-ciemna);
+  display:inline-flex;align-items:center;gap:6px;}
+.drzwi-dalej span{transition:transform .2s;}
+.drzwi-karta:hover .drzwi-dalej span{transform:translateX(5px);}
+
+/* ---------- liczby ---------- */
+.liczby{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;}
+.liczba{text-align:center;padding:26px 16px;background:var(--tlo-karta);
+  border-radius:var(--zaokr);box-shadow:var(--cien);}
+.liczba b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:600;
+  font-size:2.7rem;line-height:1;color:var(--szalwia-ciemna);margin-bottom:8px;
+  font-variant-numeric:tabular-nums;}
+.liczba span{font-size:.95rem;color:var(--tekst-jasny);font-weight:600;}
+
+/* ---------- dwie kolumny: tekst + ilustracja ---------- */
+.dwie{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.dwie.odwrocone > :first-child{order:2;}
+.ramka-ilustracji{
+  background:var(--tlo-karta);border-radius:28px;padding:34px;box-shadow:var(--cien);
+}
+
+.lista-ptaszki{list-style:none;margin:18px 0;}
+.lista-ptaszki li{padding-left:34px;position:relative;margin-bottom:10px;}
+.lista-ptaszki li::before{
+  content:"";position:absolute;left:0;top:.3em;width:22px;height:22px;border-radius:50%;
+  background:var(--tlo-akcent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B6650' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;
+}
+section.akcent .lista-ptaszki li::before{background-color:var(--tlo-karta);}
+
+/* ---------- zacheta do osi rozwoju mowy ---------- */
+.zacheta{
+  display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;
+  background:var(--szalwia-glebia);color:#fff;border-radius:28px;padding:44px 48px;
+  position:relative;overflow:hidden;
+}
+.zacheta::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,.06);right:-80px;bottom:-140px;
+}
+.zacheta h2{margin-bottom:8px;}
+.zacheta p{color:rgba(255,255,255,.85);}
+.zacheta .btn{background:#fff;color:var(--szalwia-glebia);border-color:#fff;box-shadow:none;}
+.zacheta .btn:hover{background:var(--tlo-morela);border-color:var(--tlo-morela);}
+.zacheta-ikona{width:92px;height:92px;}
+
+/* ---------- cytat ---------- */
+.cytat{
+  font-family:'Fraunces',Georgia,serif;font-size:1.35rem;line-height:1.5;
+  font-variation-settings:"SOFT" 100;
+  border-left:4px solid var(--morela);padding:4px 0 4px 24px;margin:26px 0;
+  color:var(--tekst);
+}
+
+/* ---------- pasek koncowy (CTA) ---------- */
+.cta{text-align:center;}
+.cta .wrap{max-width:760px;}
+.cta .przyciski{justify-content:center;}
+
+/* ---------- naglowek podstrony ---------- */
+.naglowek-strony{padding:64px 0 54px;position:relative;overflow:hidden;}
+.naglowek-strony .lead{max-width:640px;}
+.naglowek-strony .dekoracja{
+  position:absolute;right:max(24px, calc(50% - 540px));top:30px;width:200px;opacity:.9;
+  pointer-events:none;
+}
+
+/* ---------- oferta: spis po lewej, tresc po prawej ---------- */
+.z-boku{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start;}
+.spis{position:sticky;top:110px;}
+.spis p{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  color:var(--tekst-jasny);margin-bottom:10px;}
+.spis ol{list-style:none;border-left:2px solid var(--ramka);}
+.spis a{
+  display:block;padding:7px 0 7px 16px;margin-left:-2px;border-left:2px solid transparent;
+  text-decoration:none;color:var(--tekst-jasny);font-weight:600;font-size:.95rem;line-height:1.35;
+  transition:color .2s,border-color .2s;
+}
+.spis a:hover{color:var(--tekst);}
+.spis a.aktywny{color:var(--szalwia-ciemna);border-left-color:var(--szalwia-ciemna);font-weight:800;}
+
+.usluga{
+  background:var(--tlo-karta);border-radius:var(--zaokr);box-shadow:var(--cien);
+  padding:38px 40px;margin-bottom:26px;display:grid;grid-template-columns:72px 1fr;gap:26px;
+}
+.usluga-ikona{width:72px;height:72px;border-radius:20px;background:var(--tlo-akcent);
+  display:grid;place-items:center;}
+.usluga-ikona svg{width:42px;height:42px;}
+.usluga.cieplo .usluga-ikona{background:var(--tlo-morela);}
+.usluga h2{font-size:1.55rem;margin-bottom:12px;}
+.usluga .lista-ptaszki{margin-bottom:0;}
+.wyroznienie{
+  background:var(--tlo-akcent);border-radius:14px;padding:16px 20px;margin-top:18px;
+  font-size:.97rem;
+}
+
+/* ---------- o mnie ---------- */
+.portret{
+  aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;
+  background:linear-gradient(160deg,var(--tlo-akcent),var(--tlo-morela));
+  display:grid;place-items:center;box-shadow:var(--cien-mocny);
+}
+.portret svg{width:62%;}
+.dyplomy{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:28px 0;}
+.dyplom{background:var(--tlo-karta);border-radius:14px;padding:18px 20px;box-shadow:var(--cien);
+  font-size:.95rem;}
+.dyplom b{display:block;color:var(--szalwia-ciemna);margin-bottom:2px;}
+
+.szkolenia{list-style:none;counter-reset:szk;columns:2;column-gap:36px;}
+.szkolenia li{
+  counter-increment:szk;break-inside:avoid;position:relative;
+  padding:12px 0 12px 48px;border-bottom:1px solid var(--ramka);
+}
+.szkolenia li::before{
+  content:counter(szk);position:absolute;left:0;top:12px;width:32px;height:32px;
+  border-radius:50%;background:var(--tlo-karta);color:var(--szalwia-ciemna);
+  font-weight:800;font-size:.85rem;display:grid;place-items:center;
+  box-shadow:inset 0 0 0 2px var(--tlo-akcent);
+}
+
+/* ---------- kontakt ---------- */
+.kontakt-karty{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.kontakt-karta{
+  background:var(--tlo-karta);border-radius:var(--zaokr);padding:30px;box-shadow:var(--cien);
+  text-decoration:none;color:var(--tekst);display:flex;flex-direction:column;gap:6px;
+  transition:transform .25s, box-shadow .25s;
+}
+a.kontakt-karta:hover{transform:translateY(-5px);box-shadow:var(--cien-mocny);}
+.kontakt-karta svg{width:44px;height:44px;margin-bottom:10px;color:var(--szalwia-ciemna);}
+.kontakt-karta .duzy{font-family:'Fraunces',Georgia,serif;font-size:1.45rem;font-weight:600;}
+.kontakt-karta .maly{color:var(--tekst-jasny);font-size:.95rem;}
+
+.mapa{
+  border-radius:var(--zaokr);overflow:hidden;box-shadow:var(--cien);
+  background:var(--tlo-akcent);aspect-ratio:16/10;
+}
+.mapa iframe{width:100%;height:100%;border:0;display:block;}
+
+.pytania details{
+  background:var(--tlo-karta);border-radius:14px;box-shadow:var(--cien);
+  margin-bottom:14px;overflow:hidden;
+}
+.pytania summary{
+  cursor:pointer;list-style:none;padding:20px 60px 20px 24px;position:relative;
+  font-weight:800;
+}
+.pytania summary::-webkit-details-marker{display:none;}
+.pytania summary::after{
+  content:"";position:absolute;right:22px;top:50%;width:24px;height:24px;margin-top:-12px;
+  border-radius:50%;background:var(--tlo-akcent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B6650' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;
+  transition:transform .3s ease;
+}
+.pytania details[open] summary::after{transform:rotate(45deg);}
+.pytania .odpowiedz{padding:0 24px 22px;color:var(--tekst-jasny);}
+
+/* ---------- os rozwoju mowy ---------- */
+.szkic{
+  border:2px dashed var(--morela);background:var(--tlo-morela);border-radius:14px;
+  padding:16px 20px;font-size:.95rem;margin-bottom:34px;
+}
+.szkic strong{color:var(--morela-ciemna);}
+
+.os{background:var(--tlo-karta);border-radius:28px;box-shadow:var(--cien-mocny);padding:40px 44px;}
+.os-sterowanie{margin-bottom:34px;}
+.os-sterowanie label{display:block;font-weight:800;margin-bottom:6px;}
+.os-wiek{font-family:'Fraunces',Georgia,serif;font-size:clamp(1.8rem,4vw,2.4rem);
+  color:var(--szalwia-ciemna);line-height:1.1;margin-bottom:18px;min-height:1.1em;}
+.os input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:999px;
+  background:linear-gradient(90deg,var(--szalwia) var(--postep,0%),var(--tlo-akcent) var(--postep,0%));
+  cursor:pointer;
+}
+.os input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:34px;height:34px;border-radius:50%;
+  background:var(--tlo-karta);border:4px solid var(--szalwia-ciemna);
+  box-shadow:0 4px 12px rgba(42,77,59,.3);transition:transform .15s;
+}
+.os input[type=range]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:var(--tlo-karta);
+  border:4px solid var(--szalwia-ciemna);box-shadow:0 4px 12px rgba(42,77,59,.3);
+}
+.os input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12);}
+/* podpisy stoja dokladnie pod pozycjami suwaka: pierwszy przy lewej
+   krawedzi, ostatni przy prawej (tak jak skrajne polozenia uchwytu) */
+.os-skala{display:flex;justify-content:space-between;margin-top:12px;gap:2px;}
+.os-skala button{
+  background:none;border:0;font:inherit;font-size:.8rem;font-weight:700;color:var(--tekst-jasny);
+  cursor:pointer;padding:4px 2px;border-radius:6px;line-height:1.2;flex:0 0 auto;white-space:nowrap;
+}
+/* przy wlaczonym suwaku wiek widac w duzym napisie nad nim - naglowek
+   etapu chowamy wizualnie, ale zostaje dla czytnikow ekranu */
+.js .etap h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.os-skala button:hover{color:var(--tekst);}
+.os-skala button[aria-current="true"]{color:var(--szalwia-ciemna);}
+
+.os-etapy{list-style:none;}
+.etap{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:start;}
+.os-etapy .etap + .etap{margin-top:40px;padding-top:40px;border-top:1px solid var(--ramka);}
+.js .os-etapy .etap + .etap{margin-top:0;padding-top:0;border-top:0;}
+.js .os-etapy .etap[hidden]{display:none;}
+.js .os-etapy .etap.wchodzi{animation:wejscie .45s ease both;}
+@keyframes wejscie{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.etap h3{font-size:1.5rem;}
+.etap-kolumny{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px;}
+.etap h4{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tekst-jasny);
+  margin-bottom:8px;}
+.etap ul{padding-left:20px;}
+.etap li{margin-bottom:6px;}
+.etap-sygnal{background:var(--tlo-morela);border-radius:14px;padding:16px 18px;}
+.etap-sygnal h4{color:var(--morela-ciemna);}
+.dymek{
+  background:var(--tlo-akcent);border-radius:24px 24px 24px 6px;padding:22px 24px;
+  font-family:'Fraunces',Georgia,serif;font-size:1.3rem;line-height:1.35;position:relative;
+  font-variation-settings:"SOFT" 100;
+}
+.dymek small{display:block;font-family:'Nunito',sans-serif;font-size:.78rem;
+  color:var(--tekst-jasny);margin-top:10px;letter-spacing:.04em;}
+.zrodla{font-size:.88rem;color:var(--tekst-jasny);margin-top:34px;}
+.zrodla li{margin-bottom:4px;}
+
+/* ---------- tekst ciagly (polityka prywatnosci) ---------- */
+.tekst h2{font-size:1.4rem;margin:34px 0 12px;}
+.tekst ul{padding-left:22px;margin-bottom:16px;}
+.tekst li{margin-bottom:6px;}
+
+/* ---------- stopka ---------- */
+footer{background:var(--szalwia-glebia);color:rgba(255,255,255,.82);padding:64px 0 26px;font-size:.96rem;}
+footer .wrap.kolumny{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+footer h4{font-family:'Fraunces',Georgia,serif;font-weight:600;color:#fff;font-size:1.15rem;margin-bottom:12px;}
+footer a{color:#fff;}
+footer ul{list-style:none;}
+footer li{margin-bottom:6px;}
+.stopka-dol{border-top:1px solid rgba(255,255,255,.15);margin-top:44px;padding-top:20px;
+  font-size:.85rem;color:rgba(255,255,255,.6);}
+
+/* ---------- pasek "zadzwon" na telefonie ---------- */
+.pasek-telefon{display:none;}
+
+/* ---------- pojawianie sie przy przewijaniu ----------
+   Ukrywamy tylko, gdy dziala JavaScript (klasa .js na <html>).
+   Bez JS cala tresc jest widoczna od razu. */
+.js .pojaw{opacity:0;transform:translateY(26px);
+  transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--opoznienie,0s);}
+.js .pojaw.widoczne{opacity:1;transform:none;}
+
+/* ---------- telefony i tablety ---------- */
+@media (max-width:960px){
+  .hero .wrap,.dwie,.z-boku{grid-template-columns:1fr;}
+  .dwie.odwrocone > :first-child{order:0;}
+  .hero-ilustracja{max-width:440px;margin:0 auto;}
+  .drzwi,.kontakt-karty{grid-template-columns:1fr;}
+  .spis{display:none;}
+  .zacheta{grid-template-columns:1fr;text-align:left;padding:36px 30px;}
+  .etap{grid-template-columns:1fr;}
+  .naglowek-strony .dekoracja{display:none;}
+  footer .wrap.kolumny{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:720px){
+  body{font-size:17px;padding-bottom:76px;}  /* miejsce na pasek "Zadzwon" */
+  section{padding:68px 0;}
+  .hero{padding:36px 0 80px;}
+  /* na telefonie naglowek nie jezdzi za ekranem - zajmowalby jedna szosta
+     wysokosci, a do kontaktu i tak jest pasek "Zadzwon" na dole */
+  .gora{position:relative;}
+  .gora .wrap{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:10px;}
+  .logo-znak{width:40px;height:40px;}
+  .logo-imie{font-size:1.02rem;}
+  /* menu zawija sie w druga linie zamiast chowac "Kontakt" za krawedzia */
+  .gora nav{flex-wrap:wrap;gap:4px;margin-left:-10px;}
+  .gora nav a{padding:6px 10px;font-size:.9rem;}
+  html{scroll-padding-top:20px;}
+  .liczby{grid-template-columns:1fr;}
+  .usluga{grid-template-columns:1fr;padding:28px 24px;gap:14px;}
+  .etap-kolumny,.dyplomy{grid-template-columns:1fr;}
+  .mapa{aspect-ratio:1/1;}
+  .szkolenia{columns:1;}
+  .os{padding:28px 20px;}
+  /* siedem podpisow musi sie zmiescic w ok. 300 px - zawijaja sie w dwie linie */
+  .os-skala button{font-size:.7rem;flex:1 1 0;min-width:0;white-space:normal;text-align:center;padding:4px 0;}
+  footer .wrap.kolumny{grid-template-columns:1fr;}
+  .pasek-telefon{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(251,247,241,.94);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--ramka);
+  }
+  .pasek-telefon .btn{justify-content:center;padding:12px 10px;}
+}
+
+/* ---------- wylaczony ruch w systemie: zero animacji ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  .js .pojaw{opacity:1;transform:none;}
+}
+
+@media print{
+  .gora,.pasek-telefon,.hero-ilustracja,.mapa{display:none;}
+  .js .pojaw{opacity:1;transform:none;}
+}
